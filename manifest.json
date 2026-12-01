@@ -1,0 +1,33 @@
+{
+  "name": "SANA Ali — Auditeur Comptable & Financier",
+  "short_name": "SANA Ali",
+  "description": "Portfolio professionnel de SANA Ali, Auditeur Comptable et Financier à Ouagadougou, Burkina Faso.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#002d1e",
+  "theme_color": "#004d33",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "src/images-sana/og-image.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "src/images-sana/og-image.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "finance", "productivity"],
+  "screenshots": [
+    {
+      "src": "src/images-sana/og-image.jpeg",
+      "sizes": "1280x720",
+      "type": "image/jpeg"
+    }
+  ]
+}
