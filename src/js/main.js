@@ -1,192 +1,604 @@
-// ===== HERO CAROUSEL (images <img> object-cover) =====
-const heroImgs = document.querySelectorAll('.hero-img');
-const dots = document.querySelectorAll('.carousel-dots .dot');
-let heroIndex = 0;
-let heroTimer;
+/**
+ * SANA Ali Portfolio - Main JavaScript
+ * Modern, modular, performant implementation
+ */
 
-function showHeroSlide(index) {
-    heroImgs.forEach(s => s.classList.remove('active'));
-    dots.forEach(d => d.classList.remove('active'));
-    heroImgs[index].classList.add('active');
-    dots[index].classList.add('active');
-    heroIndex = index;
-}
+(function () {
+    'use strict';
 
-function startHeroCarousel() {
-    heroTimer = setInterval(() => showHeroSlide((heroIndex + 1) % heroImgs.length), 4500);
-}
+    // ============================================
+    // UTILITIES
+    // ============================================
+    const $ = (selector, context = document) => context.querySelector(selector);
+    const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
 
-dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-        clearInterval(heroTimer);
-        showHeroSlide(parseInt(dot.dataset.index));
-        startHeroCarousel();
-    });
-});
+    const debounce = (fn, delay) => {
+        let timeoutId;
+        return (...args) => {
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(() => fn(...args), delay);
+        };
+    };
 
-startHeroCarousel();
+    const throttle = (fn, limit) => {
+        let inThrottle;
+        return (...args) => {
+            if (!inThrottle) {
+                fn(...args);
+                inThrottle = true;
+                setTimeout(() => (inThrottle = false), limit);
+            }
+        };
+    };
 
-// ===== HERO SKILLS ANIMATION =====
-const skillItems = document.querySelectorAll('.skill-item');
-let highlightIndex = 0;
+    // ============================================
+    // STATE MANAGEMENT
+    // ============================================
+    const state = {
+        heroImageLoaded: false,
+        photoCarouselIndex: 0,
+        photoCarouselTimer: null,
+        missionsOffset: 0,
+        missionsTimer: null,
+        isMobileMenuOpen: false,
+        prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    };
 
-function highlightSkill() {
-    skillItems.forEach(s => s.classList.remove('highlighted'));
-    skillItems[highlightIndex].classList.add('highlighted');
-    highlightIndex = (highlightIndex + 1) % skillItems.length;
-}
+    // ============================================
+    // HERO SECTION
+    // ============================================
+    function initHero() {
+        const heroImg = $('.hero-img');
+        const heroInner = $('.hero-inner');
 
-setTimeout(() => {
-    highlightSkill();
-    setInterval(highlightSkill, 1500);
-}, 800);
-
-// ===== PHOTO CAROUSEL =====
-const photoSlides = document.querySelectorAll('.photo-slide');
-let photoIndex = 0;
-let photoTimer;
-
-function showPhoto(index) {
-    photoSlides.forEach(s => s.classList.remove('active'));
-    photoIndex = (index + photoSlides.length) % photoSlides.length;
-    photoSlides[photoIndex].classList.add('active');
-}
-
-document.querySelector('.photo-next')?.addEventListener('click', () => {
-    clearInterval(photoTimer);
-    showPhoto(photoIndex + 1);
-    startPhotoCarousel();
-});
-document.querySelector('.photo-prev')?.addEventListener('click', () => {
-    clearInterval(photoTimer);
-    showPhoto(photoIndex - 1);
-    startPhotoCarousel();
-});
-
-function startPhotoCarousel() {
-    photoTimer = setInterval(() => showPhoto(photoIndex + 1), 3500);
-}
-startPhotoCarousel();
-
-// ===== MISSIONS CAROUSEL =====
-const carousel = document.getElementById('missionsCarousel');
-const prevBtn = document.getElementById('missionPrev');
-const nextBtn = document.getElementById('missionNext');
-
-function getCardWidth() {
-    const card = carousel?.querySelector('.mission-card');
-    if (!card) return 280;
-    return card.offsetWidth + 20; // width + gap
-}
-
-let missionOffset = 0;
-const visibleCards = () => Math.floor(carousel.parentElement.offsetWidth / getCardWidth());
-
-function updateMissionCarousel() {
-    const maxOffset = Math.max(0, carousel.children.length - visibleCards());
-    missionOffset = Math.min(missionOffset, maxOffset);
-    carousel.style.transform = `translateX(-${missionOffset * getCardWidth()}px)`;
-}
-
-prevBtn?.addEventListener('click', () => {
-    missionOffset = Math.max(0, missionOffset - 1);
-    updateMissionCarousel();
-});
-nextBtn?.addEventListener('click', () => {
-    const maxOffset = Math.max(0, carousel.children.length - visibleCards());
-    missionOffset = Math.min(maxOffset, missionOffset + 1);
-    updateMissionCarousel();
-});
-
-// Auto-scroll missions
-let missionTimer = setInterval(() => {
-    const maxOffset = Math.max(0, carousel.children.length - visibleCards());
-    if (missionOffset >= maxOffset) missionOffset = 0;
-    else missionOffset++;
-    updateMissionCarousel();
-}, 3000);
-
-carousel?.addEventListener('mouseenter', () => clearInterval(missionTimer));
-carousel?.addEventListener('mouseleave', () => {
-    missionTimer = setInterval(() => {
-        const maxOffset = Math.max(0, carousel.children.length - visibleCards());
-        if (missionOffset >= maxOffset) missionOffset = 0;
-        else missionOffset++;
-        updateMissionCarousel();
-    }, 3000);
-});
-
-// ===== MOBILE MENU =====
-const burger = document.getElementById('burger');
-const mobileMenu = document.getElementById('mobileMenu');
-
-burger?.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
-});
-
-mobileMenu?.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        burger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-    });
-});
-
-// ===== ACTIVE NAV ON SCROLL =====
-const sections = document.querySelectorAll('section[id], footer[id]');
-const navLinks = document.querySelectorAll('#nav .nav-link, .mobile-menu .nav-link');
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            navLinks.forEach(l => l.classList.remove('active'));
-            const active = document.querySelector(`#nav a[href="#${entry.target.id}"]`);
-            if (active) active.classList.add('active');
+        // Trigger hero image load
+        if (heroImg && heroImg.complete) {
+            heroImg.classList.add('active');
+            state.heroImageLoaded = true;
+        } else if (heroImg) {
+            heroImg.addEventListener('load', () => {
+                heroImg.classList.add('active');
+                state.heroImageLoaded = true;
+            });
         }
-    });
-}, { threshold: 0.4 });
 
-sections.forEach(s => observer.observe(s));
-
-// ===== SCROLL ANIMATIONS =====
-const animatedEls = document.querySelectorAll('.animate-fade-in-up, .animate-reveal-right, .animate-reveal-left');
-
-const animObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.animationPlayState = 'running';
-            animObserver.unobserve(entry.target);
+        // Animate hero content
+        if (heroInner) {
+            // Use requestAnimationFrame for smooth start
+            requestAnimationFrame(() => {
+                setTimeout(() => heroInner.classList.add('visible'), 100);
+            });
         }
-    });
-}, { threshold: 0.15 });
 
-animatedEls.forEach(el => {
-    el.style.animationPlayState = 'paused';
-    animObserver.observe(el);
-});
+        // Hero skills highlight animation
+        initHeroSkills();
+    }
 
-// ===== LANGUAGE BARS ANIMATION =====
-const langFills = document.querySelectorAll('.lang-fill');
-const langObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.width = entry.target.style.width;
-            langObserver.unobserve(entry.target);
+    function initHeroSkills() {
+        const skillItems = $$('.skill-item');
+        if (skillItems.length === 0 || state.prefersReducedMotion) return;
+
+        let index = 0;
+        const highlight = () => {
+            skillItems.forEach((item, i) => {
+                item.classList.toggle('highlighted', i === index);
+            });
+            index = (index + 1) % skillItems.length;
+        };
+
+        // Start after hero animation
+        setTimeout(() => {
+            highlight();
+            const interval = setInterval(highlight, 1800);
+            // Store for potential cleanup
+            window.heroSkillsInterval = interval;
+        }, 1200);
+    }
+
+    // ============================================
+    // ABOUT PHOTO CAROUSEL
+    // ============================================
+    function initPhotoCarousel() {
+        const slides = $$('.photo-slide');
+        const prevBtn = $('.photo-prev');
+        const nextBtn = $('.photo-next');
+        const carousel = $('.photo-carousel');
+
+        if (slides.length === 0) return;
+
+        // Use the existing og-image.jpeg for all slides since WhatsApp images were deleted
+        // The HTML already references the og-image.jpeg, we just need the carousel logic
+
+        const showSlide = (index) => {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            state.photoCarouselIndex = index;
+        };
+
+        const nextSlide = () => showSlide((state.photoCarouselIndex + 1) % slides.length);
+        const prevSlide = () => showSlide((state.photoCarouselIndex - 1 + slides.length) % slides.length);
+
+        const startAutoPlay = () => {
+            if (state.prefersReducedMotion) return;
+            state.photoCarouselTimer = setInterval(nextSlide, 4000);
+        };
+
+        const stopAutoPlay = () => {
+            clearInterval(state.photoCarouselTimer);
+            state.photoCarouselTimer = null;
+        };
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { stopAutoPlay(); prevSlide(); startAutoPlay(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { stopAutoPlay(); nextSlide(); startAutoPlay(); });
+
+        if (carousel) {
+            carousel.addEventListener('mouseenter', stopAutoPlay);
+            carousel.addEventListener('mouseleave', startAutoPlay);
         }
-    });
-}, { threshold: 0.5 });
 
-langFills.forEach(fill => {
-    const targetWidth = fill.style.width;
-    fill.style.width = '0';
-    setTimeout(() => langObserver.observe(fill), 100);
-    const lo = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                fill.style.width = targetWidth;
-                lo.unobserve(fill);
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { stopAutoPlay(); prevSlide(); startAutoPlay(); }
+            if (e.key === 'ArrowRight') { stopAutoPlay(); nextSlide(); startAutoPlay(); }
+        });
+
+        startAutoPlay();
+    }
+
+    // ============================================
+    // MISSIONS CAROUSEL
+    // ============================================
+    function initMissionsCarousel() {
+        const carousel = $('#missionsCarousel');
+        const prevBtn = $('#missionPrev');
+        const nextBtn = $('#missionNext');
+        const wrapper = $('.missions-carousel-wrapper');
+
+        if (!carousel || !prevBtn || !nextBtn || !wrapper) return;
+
+        const getCardWidth = () => {
+            const card = carousel.querySelector('.mission-card');
+            const gap = 24; // CSS gap
+            return card ? card.offsetWidth + gap : 324;
+        };
+
+        const getVisibleCount = () => {
+            const containerWidth = wrapper.offsetWidth - 80; // Account for buttons
+            return Math.max(1, Math.floor(containerWidth / getCardWidth()));
+        };
+
+        const updateCarousel = () => {
+            const cardWidth = getCardWidth();
+            const visibleCount = getVisibleCount();
+            const maxOffset = Math.max(0, carousel.children.length - visibleCount);
+            state.missionsOffset = Math.min(state.missionsOffset, maxOffset);
+            carousel.style.transform = `translateX(-${state.missionsOffset * cardWidth}px)`;
+        };
+
+        const goPrev = () => {
+            state.missionsOffset = Math.max(0, state.missionsOffset - 1);
+            updateCarousel();
+        };
+
+        const goNext = () => {
+            const visibleCount = getVisibleCount();
+            const maxOffset = Math.max(0, carousel.children.length - visibleCount);
+            state.missionsOffset = Math.min(maxOffset, state.missionsOffset + 1);
+            updateCarousel();
+        };
+
+        const autoPlay = () => {
+            if (state.prefersReducedMotion) return;
+            const visibleCount = getVisibleCount();
+            const maxOffset = Math.max(0, carousel.children.length - visibleCount);
+            state.missionsOffset = state.missionsOffset >= maxOffset ? 0 : state.missionsOffset + 1;
+            updateCarousel();
+        };
+
+        prevBtn.addEventListener('click', () => { clearInterval(state.missionsTimer); goPrev(); startAutoPlay(); });
+        nextBtn.addEventListener('click', () => { clearInterval(state.missionsTimer); goNext(); startAutoPlay(); });
+
+        const startAutoPlay = () => {
+            if (state.prefersReducedMotion) return;
+            state.missionsTimer = setInterval(autoPlay, 3500);
+        };
+
+        wrapper.addEventListener('mouseenter', () => clearInterval(state.missionsTimer));
+        wrapper.addEventListener('mouseleave', startAutoPlay);
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        carousel.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        carousel.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                clearInterval(state.missionsTimer);
+                diff > 0 ? goNext() : goPrev();
+                startAutoPlay();
+            }
+        }, { passive: true });
+
+        // Resize handler
+        window.addEventListener('resize', debounce(updateCarousel, 250));
+
+        startAutoPlay();
+    }
+
+    // ============================================
+    // MOBILE MENU
+    // ============================================
+    function initMobileMenu() {
+        const burger = $('#burger');
+        const mobileMenu = $('#mobileMenu');
+        const mobileLinks = $$('.mobile-menu .nav-link');
+
+        if (!burger || !mobileMenu) return;
+
+        burger.addEventListener('click', () => {
+            const isOpen = burger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+            state.isMobileMenuOpen = isOpen;
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+            burger.setAttribute('aria-expanded', isOpen);
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+                state.isMobileMenuOpen = false;
+                burger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Close on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && state.isMobileMenuOpen) {
+                burger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+                state.isMobileMenuOpen = false;
+                burger.setAttribute('aria-expanded', 'false');
             }
         });
-    }, { threshold: 0.5 });
-    lo.observe(fill);
-});
+    }
+
+    // ============================================
+    // HEADER SCROLL EFFECT
+    // ============================================
+    function initHeaderScroll() {
+        const header = $('#header');
+        if (!header) return;
+
+        const onScroll = throttle(() => {
+            header.classList.toggle('scrolled', window.scrollY > 20);
+        }, 50);
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // ============================================
+    // ACTIVE NAV ON SCROLL
+    // ============================================
+    function initActiveNav() {
+        const sections = $$('section[id], footer[id]');
+        const navLinks = $$('#nav .nav-link, .mobile-menu .nav-link');
+
+        if (sections.length === 0 || navLinks.length === 0) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    const active = document.querySelector(`#nav a[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.35,
+            rootMargin: '-80px 0px -80px 0px'
+        });
+
+        sections.forEach(s => observer.observe(s));
+    }
+
+    // ============================================
+    // SCROLL REVEAL ANIMATIONS
+    // ============================================
+    function initScrollReveal() {
+        if (state.prefersReducedMotion) {
+            // Reveal all immediately
+            $$('.reveal-up, .reveal-left, .reveal-right, .reveal-fade, .reveal-scale, .section-header, .hex-card, .timeline-item, .review-card, .formation-item, .mission-card, .about-card, .lang-card, .about-photos, .about-text, .lang-title, .formations-title').forEach(el => {
+                el.classList.add('revealed');
+            });
+            return;
+        }
+
+        const revealSelectors = [
+            '.reveal-up',
+            '.reveal-left',
+            '.reveal-right',
+            '.reveal-fade',
+            '.reveal-scale',
+            '.section-header',
+            '.hex-card',
+            '.timeline-item',
+            '.review-card',
+            '.formation-item',
+            '.mission-card',
+            '.about-card',
+            '.lang-card',
+            '.about-photos',
+            '.about-text',
+            '.lang-title',
+            '.formations-title'
+        ];
+
+        const elements = $$(revealSelectors.join(', '));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        elements.forEach(el => observer.observe(el));
+    }
+
+    // ============================================
+    // LANGUAGE BARS ANIMATION
+    // ============================================
+    function initLanguageBars() {
+        const fills = $$('.lang-fill');
+        if (fills.length === 0) return;
+
+        fills.forEach(fill => {
+            const width = fill.style.width || '0%';
+            fill.dataset.targetWidth = width;
+            fill.style.width = '0%';
+        });
+
+        if (state.prefersReducedMotion) {
+            fills.forEach(fill => fill.style.width = fill.dataset.targetWidth);
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.dataset.targetWidth;
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+
+        fills.forEach(fill => observer.observe(fill));
+    }
+
+    // ============================================
+    // 3D HEX CARD TILT EFFECT
+    // ============================================
+    function initHexCardTilt() {
+        if (state.prefersReducedMotion) return;
+
+        const cards = $$('.hex-card');
+        if (cards.length === 0) return;
+
+        cards.forEach(card => {
+            const hexShape = card.querySelector('.hex-shape');
+            const hexInner = card.querySelector('.hex-inner');
+
+            let rafId = null;
+
+            const handleMouseMove = (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+                // Clamp values
+                const rotateY = Math.max(-20, Math.min(20, x * 25));
+                const rotateX = Math.max(-20, Math.min(20, -y * 25));
+
+                cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => {
+                    card.style.transform = `
+                        perspective(1000px)
+                        rotateY(${rotateY}deg)
+                        rotateX(${rotateX}deg)
+                        translateY(-12px)
+                        scale(1.03)
+                    `;
+                    if (hexShape) {
+                        hexShape.style.transform = `
+                            scale(1.15)
+                            rotateY(${rotateY * 0.6}deg)
+                            rotateX(${rotateX * 0.6}deg)
+                        `;
+                    }
+                    if (hexInner) {
+                        hexInner.style.transform = `translateZ(30px) scale(1.1)`;
+                    }
+                });
+            };
+
+            const handleMouseLeave = () => {
+                cancelAnimationFrame(rafId);
+                card.style.transform = '';
+                if (hexShape) hexShape.style.transform = '';
+                if (hexInner) hexInner.style.transform = '';
+            };
+
+            card.addEventListener('mousemove', handleMouseMove);
+            card.addEventListener('mouseleave', handleMouseLeave);
+        });
+    }
+
+    // ============================================
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    // ============================================
+    function initSmoothScroll() {
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href^="#"]');
+            if (!link) return;
+
+            const href = link.getAttribute('href');
+            if (href === '#') return;
+
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            e.preventDefault();
+
+            const header = $('#header');
+            const headerHeight = header ? header.offsetHeight : 0;
+            const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: state.prefersReducedMotion ? 'auto' : 'smooth'
+            });
+
+            // Close mobile menu if open
+            if (state.isMobileMenuOpen) {
+                $('#burger')?.classList.remove('open');
+                $('#mobileMenu')?.classList.remove('open');
+                document.body.style.overflow = '';
+                state.isMobileMenuOpen = false;
+            }
+        });
+    }
+
+    // ============================================
+    // FORMATION ITEMS 3D HOVER
+    // ============================================
+    function initFormationItems() {
+        if (state.prefersReducedMotion) return;
+
+        const items = $$('.formation-item');
+        items.forEach(item => {
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+                const rotateY = Math.max(-8, Math.min(8, x * 12));
+                const rotateX = Math.max(-8, Math.min(8, -y * 12));
+
+                item.style.transform = `
+                    perspective(800px)
+                    translateY(-8px)
+                    rotateX(${rotateX}deg)
+                    rotateY(${rotateY}deg)
+                `;
+            });
+
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = '';
+            });
+        });
+    }
+
+    // ============================================
+    // PARALLAX HERO BACKGROUND
+    // ============================================
+    function initHeroParallax() {
+        if (state.prefersReducedMotion) return;
+
+        const heroImg = $('.hero-img');
+        if (!heroImg) return;
+
+        const handleScroll = throttle(() => {
+            const scrolled = window.scrollY;
+            const heroHeight = $('.hero')?.offsetHeight || 0;
+
+            if (scrolled < heroHeight) {
+                const translateY = scrolled * 0.3;
+                heroImg.style.transform = `translateY(${translateY}px)`;
+            }
+        }, 16);
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+    }
+
+    // ============================================
+    // PERFORMANCE: LAZY LOAD IMAGES
+    // ============================================
+    function initLazyImages() {
+        if (!('IntersectionObserver' in window)) return;
+
+        const images = $$('img[loading="lazy"]');
+        if (images.length === 0) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.removeAttribute('loading');
+                    observer.unobserve(img);
+                }
+            });
+        }, { rootMargin: '100px' });
+
+        images.forEach(img => observer.observe(img));
+    }
+
+    // ============================================
+    // SERVICE WORKER REGISTRATION
+    // ============================================
+    function initServiceWorker() {
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    }
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    function init() {
+        // Critical - run immediately
+        initHero();
+        initMobileMenu();
+        initHeaderScroll();
+        initSmoothScroll();
+
+        // Defer non-critical
+        requestIdleCallback(() => {
+            initPhotoCarousel();
+            initMissionsCarousel();
+            initActiveNav();
+            initScrollReveal();
+            initLanguageBars();
+            initHexCardTilt();
+            initFormationItems();
+            initHeroParallax();
+            initLazyImages();
+            initServiceWorker();
+        }, { timeout: 2000 });
+    }
+
+    // Start when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    // Expose for debugging
+    window.PortfolioApp = {
+        state,
+        initHero,
+        initPhotoCarousel,
+        initMissionsCarousel
+    };
+})();
