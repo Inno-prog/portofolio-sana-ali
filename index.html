@@ -58,6 +58,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="SANA Ali" />
     <link rel="apple-touch-icon" href="src/images-sana/og-image.jpeg" />
+    <link rel="icon" type="image/jpeg" sizes="any" href="src/images-sana/og-image.jpeg" />
     <link rel="stylesheet" href="src/css/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -76,7 +77,7 @@
             <a href="#competences" class="nav-link">Compétences</a>
             <a href="#experiences" class="nav-link">Expériences</a>
             <a href="#missions" class="nav-link">Missions</a>
-            <a href="#contact" class="nav-link nav-cta">Contact</a>
+            <a href="tel:+22679626259" class="nav-link nav-cta">Contact</a>
         </nav>
         <button class="burger" id="burger" aria-label="Menu">
             <span></span><span></span><span></span>
@@ -89,7 +90,7 @@
         <a href="#competences" class="nav-link">Compétences</a>
         <a href="#experiences" class="nav-link">Expériences</a>
         <a href="#missions" class="nav-link">Missions</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="tel:+22679626259" class="nav-link">Contact</a>
     </div>
 </header>
 
@@ -120,7 +121,7 @@
 
             <div class="hero-actions">
                 <div class="btn-glow">
-                    <a href="https://wa.me/22679626259?text=Bonjour%20SANA%20Ali%2C%20j%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20vous%20contacter." target="_blank" rel="noopener" class="btn-primary">💬 Me contacter</a>
+                    <a href="https://wa.me/22679626259?text=Bonjour%20SANA%20Ali%2C%20j%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20vous%20contacter." target="_blank" rel="noopener" class="btn-primary">💬 WhatsApp</a>
                 </div>
                 <a href="#experiences" class="btn-outline">Voir mon parcours</a>
             </div>
@@ -131,14 +132,14 @@
 </section>
 
 <!-- ===== À PROPOS ===== -->
-<section id="apropos" class="section bg-white">
+<section id="apropos" class="section bg-white reveal-up">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-fade">
             <h2>À propos de <span class="text-green">moi</span></h2>
             <div class="section-bar"></div>
         </div>
 
-        <div class="about-grid">
+        <div class="about-grid stagger-children">
             <!-- Photo carousel -->
             <div class="about-photos reveal-right">
                 <div class="photo-carousel">
@@ -163,7 +164,7 @@
                 <p class="about-intro">
                     Auditeur Comptable et Financier avec <strong>5 ans d'expérience</strong> au sein du Cabinet SEC DIARRA, je suis spécialisé dans l'audit, la comptabilité et le contrôle de gestion.
                 </p>
-                <div class="about-cards">
+                <div class="about-cards stagger-children">
                     <div class="about-card card-blue">
                         <div class="card-header-bar bg-primary">
                             <h3>Formation</h3>
@@ -203,7 +204,7 @@
             <div class="section-bar"></div>
         </div>
 
-        <div class="skills-grid">
+        <div class="skills-grid stagger-children">
             <div class="hex-card" data-delay="0">
                 <div class="hex-wrap">
                     <div class="hex-shape">
@@ -297,14 +298,14 @@
 </section>
 
 <!-- ===== EXPÉRIENCES ===== -->
-<section id="experiences" class="section bg-white">
+<section id="experiences" class="section bg-white reveal-rotate">
     <div class="container">
-        <div class="section-header reveal-up">
+        <div class="section-header reveal-flip">
             <h2>Expériences <span class="text-green">professionnelles</span></h2>
             <div class="section-bar"></div>
         </div>
 
-        <div class="timeline">
+        <div class="timeline stagger-children">
             <div class="timeline-item animate-reveal-right">
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
@@ -383,15 +384,15 @@
 </section>
 
 <!-- ===== MISSIONS ===== -->
-<section id="missions" class="section bg-light">
+<section id="missions" class="section bg-light reveal-scale">
     <div class="container">
-        <div class="section-header reveal-up">
+        <div class="section-header reveal-fade">
             <h2>Missions <span class="text-green">réalisées</span></h2>
             <div class="section-bar"></div>
         </div>
 
         <!-- Missions carousel -->
-        <div class="missions-carousel-wrapper">
+        <div class="missions-carousel-wrapper stagger-children">
             <div class="missions-carousel" id="missionsCarousel">
 
                 <div class="mission-card">
@@ -515,27 +516,27 @@
             <div class="formations-grid">
                 <div class="formation-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    Audit de projet
+                    <span class="formation-text">Audit de projet</span>
                 </div>
                 <div class="formation-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    Marchés publics &amp; Fiscalité
+                    <span class="formation-text">Marchés publics &amp; Fiscalité</span>
                 </div>
                 <div class="formation-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    États financiers SYSCOHADA RÉVISÉ
+                    <span class="formation-text">États financiers SYSCOHADA RÉVISÉ</span>
                 </div>
                 <div class="formation-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    SYCEBNL
+                    <span class="formation-text">SYCEBNL</span>
                 </div>
                 <div class="formation-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    Audit des systèmes d'information
+                    <span class="formation-text">Audit des systèmes d'information</span>
                 </div>
                 <div class="formation-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    Normes comptables IFRS
+                    <span class="formation-text">Normes comptables IFRS</span>
                 </div>
             </div>
         </div>
@@ -543,13 +544,13 @@
 </section>
 
 <!-- ===== AVIS CLIENTS ===== -->
-<section class="section bg-white">
+<section class="section bg-white reveal-up">
     <div class="container">
-        <div class="section-header reveal-up">
+        <div class="section-header reveal-rotate">
             <h2>Avis <span class="text-green">clients</span></h2>
             <div class="section-bar"></div>
         </div>
-        <div class="reviews-grid">
+        <div class="reviews-grid stagger-children">
             <div class="review-card">
                 <div class="review-stars">★★★★★</div>
                 <p class="review-text">« SANA Ali a réalisé l'audit de notre structure avec un professionnalisme remarquable. Ses analyses sont précises et ses recommandations très pertinentes. »</p>
@@ -631,7 +632,6 @@
                 <h3>Vous avez un projet ou une mission ?</h3>
                 <p>Contactez-moi directement pour discuter de vos besoins en audit et comptabilité.</p>
             </div>
-            <a href="https://wa.me/22679626259?text=Bonjour%20SANA%20Ali%2C%20je%20souhaite%20discuter%20d%27une%20mission." target="_blank" rel="noopener" class="footer-cta-btn">💬 Démarrer une discussion</a>
         </div>
     </div>
 
@@ -667,10 +667,6 @@
             <div class="contact-item">
                 <span class="contact-icon">📍</span>
                 <span>Ouagadougou, Burkina Faso</span>
-            </div>
-            <div class="footer-contact-actions">
-                <a href="https://wa.me/22679626259" target="_blank" rel="noopener" class="contact-action-btn wa-btn">💬 WhatsApp</a>
-                <a href="mailto:sanaaly81@gmail.com" class="contact-action-btn email-btn">✉ Email</a>
             </div>
         </div>
 

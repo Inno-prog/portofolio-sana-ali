@@ -45,6 +45,27 @@
     };
 
     // ============================================
+    // DISABLE RIGHT-CLICK & CONTEXT MENU
+    // ============================================
+    function disableRightClick() {
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            return false;
+        }, { passive: false });
+
+        // Also disable common keyboard shortcuts for dev tools / copy
+        document.addEventListener('keydown', (e) => {
+            // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+            if (e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && (e.key === 'u' || e.key === 's'))) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    }
+
+    // ============================================
     // HERO SECTION
     // ============================================
     function initHero() {
@@ -306,12 +327,12 @@
     }
 
     // ============================================
-    // SCROLL REVEAL ANIMATIONS
+    // SCROLL REVEAL ANIMATIONS (Enhanced with exit animations)
     // ============================================
     function initScrollReveal() {
         if (state.prefersReducedMotion) {
             // Reveal all immediately
-            $$('.reveal-up, .reveal-left, .reveal-right, .reveal-fade, .reveal-scale, .section-header, .hex-card, .timeline-item, .review-card, .formation-item, .mission-card, .about-card, .lang-card, .about-photos, .about-text, .lang-title, .formations-title').forEach(el => {
+            $$('.reveal-up, .reveal-left, .reveal-right, .reveal-fade, .reveal-scale, .reveal-rotate, .reveal-flip, .section-header, .hex-card, .timeline-item, .review-card, .formation-item, .mission-card, .about-card, .lang-card, .about-photos, .about-text, .lang-title, .formations-title, .stagger-children').forEach(el => {
                 el.classList.add('revealed');
             });
             return;
@@ -323,6 +344,8 @@
             '.reveal-right',
             '.reveal-fade',
             '.reveal-scale',
+            '.reveal-rotate',
+            '.reveal-flip',
             '.section-header',
             '.hex-card',
             '.timeline-item',
@@ -334,24 +357,51 @@
             '.about-photos',
             '.about-text',
             '.lang-title',
-            '.formations-title'
+            '.formations-title',
+            '.stagger-children'
         ];
 
         const elements = $$(revealSelectors.join(', '));
 
+        // Enhanced observer with exit animation support
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    // Entrance animation
                     entry.target.classList.add('revealed');
-                    observer.unobserve(entry.target);
+                    entry.target.classList.remove('exiting-up', 'exiting-down');
+                    // Unobserve after reveal for one-time animations
+                    // But keep observing sections for exit animations
+                    if (!entry.target.classList.contains('section')) {
+                        observer.unobserve(entry.target);
+                    }
+                } else {
+                    // Exit animation for sections
+                    if (entry.target.classList.contains('section')) {
+                        const rect = entry.target.getBoundingClientRect();
+                        const viewportHeight = window.innerHeight;
+
+                        if (rect.bottom < 0) {
+                            // Exited top
+                            entry.target.classList.add('exiting-up');
+                            entry.target.classList.remove('exiting-down', 'revealed');
+                        } else if (rect.top > viewportHeight) {
+                            // Exited bottom
+                            entry.target.classList.add('exiting-down');
+                            entry.target.classList.remove('exiting-up', 'revealed');
+                        }
+                    }
                 }
             });
         }, {
-            threshold: 0.1,
+            threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
             rootMargin: '0px 0px -50px 0px'
         });
 
         elements.forEach(el => observer.observe(el));
+
+        // Also observe all sections for exit animations
+        $$('section').forEach(section => observer.observe(section));
     }
 
     // ============================================
@@ -571,6 +621,7 @@
         initMobileMenu();
         initHeaderScroll();
         initSmoothScroll();
+        disableRightClick();
 
         // Defer non-critical
         requestIdleCallback(() => {
