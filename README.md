@@ -71,3 +71,9 @@ Vous n'avez pas besoin de toucher au code HTML ou CSS pour changer vos informati
 - 📩 **Formulaire de contact & de diagnostic** avec validation dynamique.
 - 💎 **Design Fintech moderne** : Glassmorphism, typographie *Plus Jakarta Sans*, badges lumineux et palette émeraude professionnelle.
 # portofolio-sana-ali
+
+## Lancer le site en local
+- Windows : double-clic sur `LANCER.bat`
+- Mac/Linux : `./LANCER.sh`
+- Ou : `npm start`
+Puis ouvrir http://localhost:3000 (le service worker et la PWA nécessitent un serveur, pas un double-clic sur index.html).

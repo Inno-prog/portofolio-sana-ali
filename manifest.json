@@ -4,8 +4,8 @@
   "description": "Portfolio professionnel de SANA Ali, Auditeur Comptable et Financier à Ouagadougou, Burkina Faso.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#002d1e",
-  "theme_color": "#004d33",
+  "background_color": "#211A16",
+  "theme_color": "#211A16",
   "orientation": "portrait-primary",
   "lang": "fr",
   "icons": [

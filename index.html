@@ -52,7 +52,7 @@
     </script>
 
     <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#004d33" />
+    <meta name="theme-color" content="#211A16" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -97,8 +97,12 @@
 <!-- ===== HERO ===== -->
 <section id="accueil" class="hero">
     <div class="hero-bg">
-        <img class="hero-img active" src="src/images-sana/og-image.jpeg" alt="SANA Ali" />
-        <div class="hero-overlay"></div>
+        <!-- Couche 1 : décor ArtVista -->
+        <div class="hero-layer hero-layer--artvista"></div>
+        <!-- Couche 2 : voile de lisibilité (mobile) -->
+        <div class="hero-layer hero-layer--tone"></div>
+        <!-- Couche 3 : photographie détourée de SANA Ali -->
+        <div class="hero-layer hero-layer--personal" role="img" aria-label="SANA Ali à son bureau"></div>
     </div>
 
     <!-- Contenu centré, colonne, aligné à gauche sur desktop -->
@@ -106,7 +110,7 @@
         <div class="hero-inner">
             <p class="hero-tag">Auditeur Comptable &amp; Financier</p>
             <h1 class="hero-name">SANA Ali</h1>
-            <p class="hero-subtitle">Professionnel en <span class="text-green">Audit</span> &amp; <span class="text-green">Contrôle de Gestion</span></p>
+            <p class="hero-subtitle">Professionnel en <span class="text-gold">Audit</span> &amp; <span class="text-gold">Contrôle de Gestion</span></p>
             <p class="hero-location">📍 Ouagadougou, Burkina Faso</p>
 
             <div class="hero-skills" id="heroSkills">
@@ -135,7 +139,7 @@
 <section id="apropos" class="section bg-white reveal-up">
     <div class="container">
         <div class="section-header reveal-fade">
-            <h2>À propos de <span class="text-green">moi</span></h2>
+            <h2>À propos de <span class="text-gold">moi</span></h2>
             <div class="section-bar"></div>
         </div>
 
@@ -177,8 +181,8 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="about-card card-green">
-                        <div class="card-header-bar bg-secondary">
+                    <div class="about-card card-gold">
+                        <div class="card-header-bar bg-gold">
                             <h3>Infos personnelles</h3>
                         </div>
                         <div class="card-body">
@@ -200,7 +204,7 @@
 <section id="competences" class="section bg-light">
     <div class="container">
         <div class="section-header reveal-up">
-            <h2>Mes <span class="text-green">compétences</span></h2>
+            <h2>Mes <span class="text-gold">compétences</span></h2>
             <div class="section-bar"></div>
         </div>
 
@@ -301,7 +305,7 @@
 <section id="experiences" class="section bg-white reveal-rotate">
     <div class="container">
         <div class="section-header reveal-flip">
-            <h2>Expériences <span class="text-green">professionnelles</span></h2>
+            <h2>Expériences <span class="text-gold">professionnelles</span></h2>
             <div class="section-bar"></div>
         </div>
 
@@ -328,9 +332,9 @@
             </div>
 
             <div class="timeline-item animate-reveal-left">
-                <div class="timeline-dot dot-green"></div>
+                <div class="timeline-dot dot-gold"></div>
                 <div class="timeline-card">
-                    <div class="timeline-header bg-secondary">
+                    <div class="timeline-header bg-gold">
                         <span class="timeline-date">Septembre 2019 — Mars 2021</span>
                         <h3>Assistant Comptable</h3>
                         <p class="timeline-company">OKAZ TRADING — Ouagadougou, Burkina Faso</p>
@@ -363,9 +367,9 @@
             </div>
 
             <div class="timeline-item animate-reveal-left">
-                <div class="timeline-dot dot-green"></div>
+                <div class="timeline-dot dot-gold"></div>
                 <div class="timeline-card">
-                    <div class="timeline-header bg-secondary">
+                    <div class="timeline-header bg-gold">
                         <span class="timeline-date">Janvier — Mai 2019</span>
                         <h3>Stagiaire Comptable</h3>
                         <p class="timeline-company">CABINET EXPERTISE COMPTABLE — Ouagadougou, Burkina Faso</p>
@@ -387,7 +391,7 @@
 <section id="missions" class="section bg-light reveal-scale">
     <div class="container">
         <div class="section-header reveal-fade">
-            <h2>Missions <span class="text-green">réalisées</span></h2>
+            <h2>Missions <span class="text-gold">réalisées</span></h2>
             <div class="section-bar"></div>
         </div>
 
@@ -484,7 +488,7 @@
                 </div>
 
                 <div class="mission-card">
-                    <div class="mission-header mission-header-teal">
+                    <div class="mission-header mission-header-gold">
                         <span class="mission-type">Prise d'Inventaire</span>
                     </div>
                     <div class="mission-body">
@@ -495,7 +499,7 @@
                 </div>
 
                 <div class="mission-card">
-                    <div class="mission-header mission-header-teal">
+                    <div class="mission-header mission-header-gold">
                         <span class="mission-type">Prise d'Inventaire</span>
                     </div>
                     <div class="mission-body">
@@ -547,7 +551,7 @@
 <section class="section bg-white reveal-up">
     <div class="container">
         <div class="section-header reveal-rotate">
-            <h2>Avis <span class="text-green">clients</span></h2>
+            <h2>Avis <span class="text-gold">clients</span></h2>
             <div class="section-bar"></div>
         </div>
         <div class="reviews-grid stagger-children">
@@ -683,7 +687,7 @@
 
     <div class="footer-bottom">
         <div class="container footer-bottom-inner">
-            <p>© 2026 <span class="text-green">SANA Ali</span> — Auditeur Comptable &amp; Financier. Tous droits réservés.</p>
+            <p>© 2026 <span class="text-gold">SANA Ali</span> — Auditeur Comptable &amp; Financier. Tous droits réservés.</p>
             <p class="footer-bottom-right">Ouagadougou, Burkina Faso 🇧🇫</p>
         </div>
     </div>

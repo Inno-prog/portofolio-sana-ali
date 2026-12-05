@@ -1,16 +1,13 @@
-const CACHE = 'sana-ali-v1';
+const CACHE = 'sana-ali-v2';
 const ASSETS = [
   '/',
   '/index.html',
   '/src/css/style.css',
   '/src/js/main.js',
   '/manifest.json',
-  '/src/images-sana/WhatsApp Image 2026-10-27 at 10.15.00.jpeg',
-  '/src/images-sana/WhatsApp Image 2026-10-27 at 10.15.00 (1).jpeg',
-  '/src/images-sana/WhatsApp Image 2026-10-27 at 10.15.00 (2).jpeg',
-  '/src/images-sana/WhatsApp Image 2026-10-27 at 10.15.00 (3).jpeg',
-  '/src/images-sana/WhatsApp Image 2026-10-27 at 10.15.01.jpeg',
-  '/src/images-sana/WhatsApp Image 2026-10-27 at 10.15.01 (1).jpeg',
+  '/src/images-sana/og-image.jpeg',
+  '/src/images-sana/hero-bg.jpg',
+  '/src/images-sana/sana-cutout.webp',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap'
 ];
 

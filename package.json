@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Portfolio professionnel de SANA Ali — Auditeur Comptable et Financier, Ouagadougou, Burkina Faso",
   "scripts": {
-    "start": "serve . -p 3000",
-    "dev": "serve . -p 3000"
+    "start": "npx --yes serve . -p 3000",
+    "dev": "npx --yes serve . -p 3000"
   },
   "keywords": ["audit", "comptabilité", "burkina faso", "portfolio"],
   "author": "SANA Ali",
